@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بلبن — المنيو</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #18222f;
+    }
+
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: #1447b8;
+      color: #fff;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .cart-btn {
+      border: 0;
+      background: #ffd13b;
+      color: #12264f;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1447b8, #0f8bc4);
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cats button {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #18222f;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .cats button.active {
+      background: #1447b8;
+      color: #fff;
+      border-color: #1447b8;
+    }
+
+    #search {
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .thumb {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #f1f5f9;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: #1447b8;
+      background: #eaf0ff;
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card h3 {
+      margin: 8px 0 4px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .add {
+      border: 0;
+      background: #1447b8;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 20;
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 330px;
+      max-width: 92vw;
+      height: 100%;
+      background: #fff;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+    }
+
+    .cart-panel.open {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .cart-head h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    #closeCart {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .cart-list {
+      list-style: none;
+      margin: 0;
+      padding: 14px 16px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty button {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .cart-foot {
+      padding: 16px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .sum {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .primary {
+      width: 100%;
+      border: 0;
+      background: #1447b8;
+      color: #fff;
+      padding: 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .msg {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: #0f766e;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <img src="images/logo.jpg" alt="لوجو بلبن" class="logo">
+    </div>
+    <button id="toggleCart" class="cart-btn">السلة (<span id="badge">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <h1>منيو بلبن</h1>
+    <p>اختار الصنف وظبط طلبك في ثواني.</p>
+  </section>
+
+  <main class="container">
+    <div class="controls">
+      <div id="cats" class="cats"></div>
+      <input id="search" type="search" placeholder="دور على صنف...">
+    </div>
+
+    <div id="menu" class="menu"></div>
+  </main>
+
+  <div id="backdrop" class="backdrop" hidden></div>
+  <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+    <div class="cart-head">
+      <h2>طلبك</h2>
+      <button id="closeCart" type="button">×</button>
+    </div>
+    <ul id="cartList" class="cart-list"></ul>
+    <div class="cart-foot">
+      <div class="sum">الإجمالي: <span id="sum">0</span> جنيه</div>
+      <button id="checkout" type="button" class="primary">تأكيد الطلب</button>
+      <p id="msg" class="msg"></p>
+    </div>
+  </aside>
+
+  <script>
+    const ITEMS = [
+      { id: 1, name: "كشري بلبن لوتس", cat: "كشري", price: 95, img: "images/koshary-lotus.jpg", info: "رز بلبن وكنافة وجلاش وصوص لوتس." },
+      { id: 2, name: "كشري بستاشيو", cat: "كشري", price: 110, img: "images/koshary-pistachio.jpg", info: "طبقات حلو مع صوص فستق ومكسرات." },
+      { id: 3, name: "قشطوطة مانجا", cat: "قشطوطة", price: 85, img: "images/qashtouta-mango.jpg", info: "كيك حليب وكريمة مع قطع مانجا." },
+      { id: 4, name: "قشطوطة نوتيلا", cat: "قشطوطة", price: 85, img: "images/qashtouta-nutella.jpg", info: "قشطوطة بطبقة شوكولاتة بندق." },
+      { id: 5, name: "رز بلبن ساده", cat: "رز بلبن", price: 35, img: "images/rice-plain.jpg", info: "طعم تقليدي بقوام كريمي." },
+      { id: 6, name: "رز بلبن مكسرات", cat: "رز بلبن", price: 55, img: "images/rice-nuts.jpg", info: "بندق ولوز وجوز هند." },
+      { id: 7, name: "آيس كريم فستق", cat: "آيس كريم", price: 65, img: "images/ice-pistachio.jpg", info: "بولة فستق محمص." },
+      { id: 8, name: "كشري نوتيلا", cat: "كشري", price: 95, img: "images/koshary-nutella.jpg", info: "رز بلبن وكنافة مع صوص شوكولاتة بندق." },
+      { id: 9, name: "قشطوطة كراميل", cat: "قشطوطة", price: 75, img: "images/qashtouta-caramel.jpg", info: "قشطوطة مغطاة بصوص كراميل ناعم." },
+      { id: 10, name: "أم علي سادة", cat: "أم علي", price: 65, img: "images/omali-plain.jpg", info: "رقائق مخبوزة بالحليب والقشطة." },
+      { id: 11, name: "سوبيا بلبن", cat: "مشروبات", price: 40, img: "images/sobia.jpg", info: "سوبيا ساقعة بطعم جوز الهند والحليب." },
+      { id: 12, name: "ميلك شيك لوتس", cat: "مشروبات", price: 70, img: "images/shake-lotus.jpg", info: "حليب مع آيس كريم وصوص لوتس." }
+    ];
+
+    const CATEGORIES = ["الكل", ...new Set(ITEMS.map((item) => item.cat))];
+    const cartkey = "my_blaban_order";
+
+    let selectedCat = "الكل";
+    let queryText = "";
+    let cart = readCart();
+
+    const catsEl = document.getElementById("cats");
+    const menuEl = document.getElementById("menu");
+    const searchEl = document.getElementById("search");
+    const panelEl = document.getElementById("cartPanel");
+    const backdropEl = document.getElementById("backdrop");
+    const listEl = document.getElementById("cartList");
+    const sumEl = document.getElementById("sum");
+    const badgeEl = document.getElementById("badge");
+    const msgEl = document.getElementById("msg");
+
+    function readCart() {
+      try {
+        const raw = localStorage.getItem(cartkey);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function storeCart() {
+      try {
+        localStorage.setItem(cartkey, JSON.stringify(cart));
+      } catch {}
+    }
+
+    function showCategories() {
+      catsEl.textContent = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = cat;
+        if (cat === selectedCat) btn.classList.add("active");
+        btn.addEventListener("click", () => {
+          selectedCat = cat;
+          showCategories();
+          fillMenu();
+        });
+        catsEl.appendChild(btn);
+      });
+    }
+
+    function makeThumb(label, bg = "#f5e6d3", fg = "#6b3e26") {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240"><rect width="400" height="240" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Tahoma,Arial" font-size="24" font-weight="700" fill="${fg}">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function fillMenu() {
+      const q = queryText.trim().toLowerCase();
+      const visible = ITEMS.filter((item) => {
+        const matchCat = selectedCat === "الكل" || item.cat === selectedCat;
+        const matchText = !q || item.name.toLowerCase().includes(q) || item.info.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      menuEl.textContent = "";
+      if (!visible.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "مفيش أصناف مطابقة للبحث.";
+        menuEl.appendChild(empty);
+        return;
+      }
+
+      visible.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const pic = document.createElement("img");
+        pic.className = "thumb";
+        pic.src = item.img || makeThumb(item.name);
+        pic.alt = item.name;
+        pic.loading = "lazy";
+        pic.onerror = () => {
+          pic.onerror = null;
+          pic.src = makeThumb(item.name);
+        };
+
+        const top = document.createElement("div");
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = item.cat;
+
+        const title = document.createElement("h3");
+        title.textContent = item.name;
+
+        const desc = document.createElement("p");
+        desc.textContent = item.info;
+
+        top.append(tag, title, desc);
+
+        const foot = document.createElement("div");
+        foot.className = "foot";
+
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = `${item.price} جنيه`;
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "add";
+        addBtn.textContent = "أضف";
+        addBtn.addEventListener("click", () => addItem(item.id));
+
+        foot.append(price, addBtn);
+        card.append(pic, top, foot);
+        menuEl.appendChild(card);
+      });
+    }
+
+    function addItem(id) {
+      const target = ITEMS.find((i) => i.id === id);
+      if (!target) return;
+
+      const existing = cart.find((i) => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: target.id, name: target.name, price: target.price, qty: 1 });
+      }
+
+      msgEl.textContent = "";
+      storeCart();
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex((i) => i.id === id);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+
+      storeCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      listEl.textContent = "";
+      let total = 0;
+      let count = 0;
+
+      if (!cart.length) {
+        const li = document.createElement("li");
+        li.textContent = "السلة فاضية.";
+        listEl.appendChild(li);
+      } else {
+        cart.forEach((item) => {
+          total += item.price * item.qty;
+          count += item.qty;
+
+          const li = document.createElement("li");
+          li.className = "row";
+
+          const info = document.createElement("div");
+          info.textContent = `${item.name} — ${item.price * item.qty} جنيه`;
+
+          const qtyBox = document.createElement("div");
+          qtyBox.className = "qty";
+
+          const minus = document.createElement("button");
+          minus.type = "button";
+          minus.textContent = "-";
+          minus.addEventListener("click", () => changeQty(item.id, -1));
+
+          const num = document.createElement("span");
+          num.textContent = String(item.qty);
+
+          const plus = document.createElement("button");
+          plus.type = "button";
+          plus.textContent = "+";
+          plus.addEventListener("click", () => changeQty(item.id, 1));
+
+          qtyBox.append(minus, num, plus);
+          li.append(info, qtyBox);
+          listEl.appendChild(li);
+        });
+      }
+
+      sumEl.textContent = String(total);
+      badgeEl.textContent = String(count);
+    }
+
+    function setCartOpen(open) {
+      panelEl.classList.toggle("open", open);
+      panelEl.setAttribute("aria-hidden", String(!open));
+      backdropEl.hidden = !open;
+    }
+
+    searchEl.addEventListener("input", (e) => {
+      queryText = e.target.value;
+      fillMenu();
+    });
+
+    document.getElementById("toggleCart").addEventListener("click", () => setCartOpen(true));
+    document.getElementById("closeCart").addEventListener("click", () => setCartOpen(false));
+    backdropEl.addEventListener("click", () => setCartOpen(false));
+
+    document.getElementById("checkout").addEventListener("click", () => {
+      if (!cart.length) {
+        msgEl.textContent = "اختار صنف الأول.";
+        return;
+      }
+      cart = [];
+      storeCart();
+      renderCart();
+      msgEl.textContent = "تمام، تم تسجيل الطلب.";
+    });
+
+    showCategories();
+    fillMenu();
+    renderCart();
+  </script>
+</body>
+</html>
